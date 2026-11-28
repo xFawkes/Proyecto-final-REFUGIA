@@ -63,12 +63,13 @@
     }
 
     if (voluntariado.enlace) {
-      const enlace = crear("a", "voluntariado__enlace", "Da click aquí para ir a la página");
+      // Texto que dice a dónde lleva (WAVE marca textos como "da click aquí" porque no tienen sentido solos)
+      const destino = voluntariado.organizacion ? `en ${voluntariado.organizacion}` : `de ${voluntariado.actividad}`;
+      const enlace = crear("a", "voluntariado__enlace", `Ver la convocatoria ${destino}`);
       enlace.href = voluntariado.enlace;
       enlace.target = "_blank";
       enlace.rel = "noopener noreferrer";
-      // Para lectores de pantalla: a dónde lleva el enlace (empieza con el texto visible)
-      enlace.setAttribute("aria-label", `Da click aquí para ir a la página de inscripción de "${voluntariado.actividad}" (se abre en otra pestaña)`);
+      enlace.append(crear("span", "sr-only", " (se abre en otra pestaña)"));
       cuerpo.append(enlace);
     }
 

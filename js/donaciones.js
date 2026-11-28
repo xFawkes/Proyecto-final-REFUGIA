@@ -62,11 +62,12 @@
     acciones.append(donar);
 
     if (org.enlace) {
-      const enlace = crear("a", "tarjeta-ong__enlace", "Da click aquí para ir a la página");
+      // Texto que dice a dónde lleva (WAVE marca textos como "da click aquí" porque no tienen sentido solos)
+      const enlace = crear("a", "tarjeta-ong__enlace", `Visitar el sitio de ${org.nombre}`);
       enlace.href = org.enlace;
       enlace.target = "_blank";
       enlace.rel = "noopener noreferrer";
-      enlace.setAttribute("aria-label", `Da click aquí para ir a la página de ${org.nombre} (se abre en otra pestaña)`);
+      enlace.append(crear("span", "sr-only", " (se abre en otra pestaña)"));
       acciones.append(enlace);
     }
     cuerpo.append(acciones);

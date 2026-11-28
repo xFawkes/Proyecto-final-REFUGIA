@@ -497,12 +497,10 @@ button {
   color: #111;
 }
 
-.detalle__valor {
+/* Solo los valores que son enlaces van subrayados: un texto subrayado que no es enlace confunde */
+a.detalle__valor {
   text-decoration: underline;
   text-underline-offset: 2px;
-}
-
-a.detalle__valor {
   display: inline-block;
   transition: scale var(--transicion), color var(--transicion);
 }

@@ -617,7 +617,7 @@ button { border: none; background: none; cursor: pointer; }
   border-radius: 999px;
   font-family: var(--fuente-titulo);
   font-weight: 700;
-  font-size: 0.68rem;
+  font-size: 0.78rem;
 }
 
 .foro__sello--confirmada { background-color: #dff0e0; color: #1f5a22; }

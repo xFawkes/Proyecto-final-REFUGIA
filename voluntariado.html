@@ -98,13 +98,13 @@
           </a>
         </li>
         <li class="usuario-menu__elemento" data-sesion-ver="sesion" hidden>
-          <a href="error.html" class="usuario-menu__enlace">
+          <a href="error.html?pagina=configuracion" class="usuario-menu__enlace">
             <i class="bi bi-gear-fill usuario-menu__icono" aria-hidden="true"></i>
             <span class="usuario-menu__texto">Configuración</span>
           </a>
         </li>
         <li class="usuario-menu__elemento" data-sesion-ver="sesion" hidden>
-          <a href="error.html" class="usuario-menu__enlace">
+          <a href="error.html?pagina=notificaciones" class="usuario-menu__enlace">
             <i class="bi bi-bell-fill usuario-menu__icono" aria-hidden="true"></i>
             <span class="usuario-menu__texto">Notificaciones</span>
           </a>
@@ -159,10 +159,9 @@
         </form>
 
         <!-- Los voluntariados los pinta js/voluntariado.js con los datos de la API (se administran en admin/voluntariados.html) -->
-        <p class="voluntariados__estado" id="voluntariados-estado" role="status">Cargando voluntariados…</p>
+        <p class="voluntariados__estado" id="voluntariados-estado" role="status">Cargando voluntariados… Si no aparecen los voluntariados, revisa que JavaScript esté activado.</p>
         <div class="voluntariados__grid" id="voluntariados-grid" data-a11y-leer></div>
         <button type="button" class="voluntariados__boton voluntariados__mas" id="voluntariados-mas" hidden>Ver más voluntariados</button>
-        <noscript><p class="voluntariados__estado">Activa JavaScript para ver los voluntariados.</p></noscript>
 
         <!-- Botones de accesibilidad (js/accesibilidad.js) -->
         <div class="accesibilidad" role="group" aria-label="Opciones de accesibilidad">

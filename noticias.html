@@ -99,13 +99,13 @@
           </a>
         </li>
         <li class="usuario-menu__elemento" data-sesion-ver="sesion" hidden>
-          <a href="error.html" class="usuario-menu__enlace">
+          <a href="error.html?pagina=configuracion" class="usuario-menu__enlace">
             <i class="bi bi-gear-fill usuario-menu__icono" aria-hidden="true"></i>
             <span class="usuario-menu__texto">Configuración</span>
           </a>
         </li>
         <li class="usuario-menu__elemento" data-sesion-ver="sesion" hidden>
-          <a href="error.html" class="usuario-menu__enlace">
+          <a href="error.html?pagina=notificaciones" class="usuario-menu__enlace">
             <i class="bi bi-bell-fill usuario-menu__icono" aria-hidden="true"></i>
             <span class="usuario-menu__texto">Notificaciones</span>
           </a>
@@ -160,13 +160,12 @@
         </form>
 
         <!-- Las noticias las pinta js/noticias.js con los datos de la API (se administran en admin/noticias.html) -->
-        <p class="noticias__estado" id="noticias-estado" role="status">Cargando noticias…</p>
+        <p class="noticias__estado" id="noticias-estado" role="status">Cargando noticias… Si no aparecen las noticias, revisa que JavaScript esté activado.</p>
         <div data-a11y-leer>
           <div id="noticias-destacada"></div>
           <div class="noticias__grid" id="noticias-grid"></div>
         </div>
         <button type="button" class="noticias__boton noticias__mas" id="noticias-mas" hidden>Ver más noticias</button>
-        <noscript><p class="noticias__estado">Activa JavaScript para ver las noticias.</p></noscript>
 
         <!-- Botones de accesibilidad (js/accesibilidad.js) -->
         <div class="accesibilidad" role="group" aria-label="Opciones de accesibilidad">

@@ -55,7 +55,8 @@
         const fila = document.createElement("tr");
         const accion = document.createElement("td");
         const enlace = document.createElement("a");
-        enlace.href = "foro.html";
+        // Cada enlace lleva a su publicación (foro.html#publicacion-ID): URLs distintas, no redundantes
+        enlace.href = `foro.html#publicacion-${p.id_publicacion}`;
         enlace.className = "tareas__accion";
         enlace.textContent = "Revisar";
         enlace.setAttribute("aria-label", `Revisar en el foro: ${p.titulo}`);
