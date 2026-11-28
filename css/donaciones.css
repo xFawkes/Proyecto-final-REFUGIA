@@ -6,7 +6,7 @@
 :root {
   /* Paleta */
   --amarillo: #E8BA63;
-  --cafe: #694E1C;
+  --cafe: #634919;  /* antes #694E1C: 4.3:1 sobre el amarillo, ahora 4.7:1 (AA) */
   --azul: #1C5568;
   --crema: #E4CEA4;
   --vinotinto: #692300;
@@ -231,6 +231,11 @@ fieldset {
     display: none;
   }
 
+  /* Sin hamburguesa en escritorio: su casilla tampoco debe recibir el foco */
+  .encabezado__toggle {
+    display: none;
+  }
+
   .navegacion {
     order: 1;
     display: block;
@@ -350,7 +355,7 @@ fieldset {
   height: 100%;
   min-height: 130px;
   object-fit: cover;
-  background-color: color-mix(in srgb, var(--azul) 60%, #000);
+  background-color: #11333E;  /* azul al 60 % con negro (color fijo para los verificadores de contraste) */
   border-radius: 10px;
 }
 
@@ -575,7 +580,7 @@ fieldset {
   object-fit: cover;
   border-radius: var(--radio);
   margin-top: 0.5rem;
-  background-color: color-mix(in srgb, var(--azul) 60%, #000);
+  background-color: #11333E;  /* azul al 60 % con negro (color fijo para los verificadores de contraste) */
 }
 
 /* =========================================================

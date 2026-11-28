@@ -109,14 +109,14 @@
     if (!esYo) {
       // Tu propia cuenta no se puede degradar, desactivar ni eliminar (el panel quedaría sin acceso)
       contenedor.append(u.rol === "administrador"
-        ? boton("Quitar admin", "formulario__boton--secundario", `Quitar el rol de administrador a ${u.nombre_usuario}`, () => cambiarRol(u, "usuario"))
-        : boton("Hacer admin", "formulario__boton--secundario", `Hacer administrador a ${u.nombre_usuario}`, () => cambiarRol(u, "administrador")));
+        ? boton("Quitar admin", "formulario__boton--secundario", `Quitar admin a ${u.nombre_usuario}`, () => cambiarRol(u, "usuario"))
+        : boton("Hacer admin", "formulario__boton--secundario", `Hacer admin a ${u.nombre_usuario}`, () => cambiarRol(u, "administrador")));
       contenedor.append(u.activo
         ? boton("Desactivar", "formulario__boton--secundario", `Desactivar la cuenta de ${u.nombre_usuario}`, () => cambiarActivo(u, false))
         : boton("Activar", "formulario__boton--aprobar", `Activar la cuenta de ${u.nombre_usuario}`, () => cambiarActivo(u, true)));
     }
     contenedor.append(boton("Contraseña temporal", "formulario__boton--secundario",
-      `Generar una contraseña temporal para ${u.nombre_usuario}`, () => contrasenaTemporal(u)));
+      `Contraseña temporal para ${u.nombre_usuario}`, () => contrasenaTemporal(u)));
     if (!esYo) {
       contenedor.append(boton("Eliminar", "formulario__boton--eliminar", `Eliminar la cuenta de ${u.nombre_usuario}`, () => eliminar(u)));
     }

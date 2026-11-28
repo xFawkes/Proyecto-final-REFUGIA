@@ -6,7 +6,7 @@
 :root {
   /* Paleta */
   --amarillo: #E8BA63;
-  --cafe: #694E1C;
+  --cafe: #634919;  /* antes #694E1C: 4.3:1 sobre el amarillo, ahora 4.7:1 (AA) */
   --azul: #1C5568;
   --crema: #E4CEA4;
   --vinotinto: #692300;
@@ -81,6 +81,9 @@ button {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+  /* No se ve, pero los verificadores de contraste también lo revisan: fondo y texto propios */
+  color: #000000;
+  background-color: #ffffff;
 }
 
 :focus-visible {
@@ -230,6 +233,11 @@ button {
     display: none;
   }
 
+  /* Sin hamburguesa en escritorio: su casilla tampoco debe recibir el foco */
+  .encabezado__toggle {
+    display: none;
+  }
+
   .navegacion {
     order: 1;
     display: block;
@@ -314,7 +322,6 @@ button {
   font-family: var(--fuente-titulo);
   font-weight: 700;
   color: var(--azul);
-  opacity: 0.7;
 }
 
 /* ---------- Buscador ---------- */
@@ -433,7 +440,7 @@ button {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   flex-shrink: 0;
-  background-color: color-mix(in srgb, var(--azul) 25%, var(--celeste));
+  background-color: #A5C8D4;  /* azul al 25 % con celeste (color fijo para los verificadores de contraste) */
 }
 
 .detalle__contenido {
@@ -968,7 +975,7 @@ html.a11y-contraste .marcador {
 }
 
 .etiqueta--oscura {
-  color: #694e1c;
+  color: #634919;
 }
 
 .etiqueta--verificacion {

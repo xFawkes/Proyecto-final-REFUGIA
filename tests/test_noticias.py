@@ -169,3 +169,15 @@ def test_paginas_cargan_los_scripts(cliente):
     assert 'src="../js/api.js"' in admin and 'src="../js/admin/noticias.js"' in admin
     for ruta in ("/js/api.js", "/js/noticias.js", "/js/admin/noticias.js", "/js/admin/panel.js"):
         assert cliente.get(ruta).status_code == 200
+
+
+def test_datos_ejemplo_son_validos_y_tienen_enlace():
+    """Las noticias de ejemplo pasan la misma validación que el panel y enlazan a la fuente original."""
+    from api.noticias.datos_ejemplo import NOTICIAS
+    from api.noticias.esquemas import NoticiaEntradaSchema
+
+    for noticia in NOTICIAS:
+        datos = {**noticia, "fecha_publicacion": noticia["fecha_publicacion"].isoformat()}
+        NoticiaEntradaSchema().load(datos)  # si algo no cumple, lanza ValidationError
+        assert noticia["enlace"].startswith("https://")
+    assert sum(1 for n in NOTICIAS if n.get("destacada")) == 1

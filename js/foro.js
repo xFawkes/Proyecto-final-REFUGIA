@@ -253,6 +253,7 @@
     const titulo = crear("h2", "foro__titulo-detalle", p.titulo);
     titulo.id = "detalle-titulo";
     titulo.tabIndex = -1;
+    detalle.setAttribute("aria-labelledby", "detalle-titulo");
     const meta = crear("p", "foro__meta", `Por ${p.autor}${p.ubicacion ? ` · ${p.ubicacion}` : ""} · ${fechaLarga.format(new Date(p.creado_en))}`);
     const cuerpo = crear("div", "foro__contenido");
     cuerpo.append(...parrafos(p.contenido));

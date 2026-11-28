@@ -64,6 +64,24 @@
     location.assign(destino);
   }
 
+  // Menú de usuario (casilla #menu-usuario): se cierra con la X, con un clic fuera o con Escape
+  function cerrarMenuUsuario({ devolverFoco = false } = {}) {
+    const casilla = document.getElementById("menu-usuario");
+    if (!casilla?.checked) return;
+    casilla.checked = false;
+    if (devolverFoco) casilla.focus();
+  }
+
+  document.addEventListener("click", (evento) => {
+    if (evento.target.closest("[data-cerrar-menu-usuario]")) {
+      cerrarMenuUsuario({ devolverFoco: evento.target.closest("button") !== null });
+    }
+  });
+
+  document.addEventListener("keydown", (evento) => {
+    if (evento.key === "Escape") cerrarMenuUsuario({ devolverFoco: true });
+  });
+
   // Cerrar sesión desde cualquier enlace o botón con data-cerrar-sesion
   document.addEventListener("click", (evento) => {
     const elemento = evento.target.closest("[data-cerrar-sesion]");

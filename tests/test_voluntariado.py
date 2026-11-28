@@ -23,7 +23,10 @@ NUEVO = {
 def test_listado_inicial(cliente):
     r = cliente.get("/api/voluntariados")
     assert r.status_code == 200
-    assert r.json["total"] >= 6
+    assert r.json["total"] >= 5  # el público solo ve los activos
+    # 6 de ejemplo: uno está cerrado (Defensa Civil, sin convocatoria abierta) y solo lo ve el panel
+    assert cliente.get("/api/voluntariados?estado=cerrado").json["total"] >= 1
+    assert cliente.get("/api/voluntariados?estado=todos").json["total"] >= 6
     v = r.json["resultados"][0]
     assert v["estado"] == "activo"
     assert {"id_voluntariado", "actividad", "organizacion", "descripcion", "modalidad_nombre", "estado_nombre"} <= set(v)
@@ -163,3 +166,13 @@ def test_paginas_cargan_los_scripts(cliente):
     assert 'src="../js/api.js"' in admin and 'src="../js/admin/voluntariados.js"' in admin
     for ruta in ("/js/voluntariado.js", "/js/admin/voluntariados.js"):
         assert cliente.get(ruta).status_code == 200
+
+
+def test_datos_ejemplo_son_validos_y_tienen_enlace():
+    """Los voluntariados de ejemplo pasan la misma validación que el panel y enlazan a la organización."""
+    from api.voluntariado.datos_ejemplo import VOLUNTARIADOS
+    from api.voluntariado.esquemas import VoluntariadoEntradaSchema
+
+    for voluntariado in VOLUNTARIADOS:
+        VoluntariadoEntradaSchema().load(voluntariado)  # si algo no cumple, lanza ValidationError
+        assert voluntariado["enlace"].startswith("https://")

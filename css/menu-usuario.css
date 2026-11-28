@@ -8,7 +8,7 @@
 .usuario-menu {
   /* Colores del menú (los mismos de la paleta del sitio) */
   --menu-fondo: #E8BA63;   /* amarillo */
-  --menu-texto: #694E1C;   /* café */
+  --menu-texto: #634919;   /* café (4.7:1 sobre el amarillo) */
   --menu-hover: #E4CEA4;   /* crema */
   --menu-tam-avatar: 76px;
 }
@@ -37,7 +37,7 @@
 
 /* Mientras el menú está abierto, el ícono de perfil queda marcado */
 .usuario-menu__toggle:checked + .perfil {
-  background-color: #694E1C;
+  background-color: #634919;
   color: #E8BA63;
 }
 
@@ -95,6 +95,16 @@
   color: var(--menu-texto);
   cursor: pointer;
   transition: background-color 0.2s ease, scale 0.2s ease;
+  /* Es un <button>: sin borde ni fondo del navegador */
+  border: 0;
+  padding: 0;
+  background-color: transparent;
+  font: inherit;
+}
+
+.usuario-menu__cerrar:focus-visible {
+  outline: 3px solid var(--menu-texto);
+  outline-offset: 2px;
 }
 
 .usuario-menu__cerrar:hover {

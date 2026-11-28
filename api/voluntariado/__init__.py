@@ -12,7 +12,7 @@ La consumen:
 from datetime import timedelta
 
 from ..extensiones import db
-from .datos_ejemplo import ORGANIZACION, VOLUNTARIADOS
+from .datos_ejemplo import VOLUNTARIADOS
 from .modelos import Voluntariado, ahora_colombia
 from .rutas import bp
 
@@ -24,7 +24,7 @@ def cargar_datos_ejemplo() -> None:
     for posicion, datos in enumerate(VOLUNTARIADOS):
         # Fechas escalonadas para que se muestren en el mismo orden que tenía la página
         creado = ahora - timedelta(minutes=posicion)
-        db.session.add(Voluntariado(organizacion=ORGANIZACION, creado_en=creado, actualizado_en=creado, **datos))
+        db.session.add(Voluntariado(creado_en=creado, actualizado_en=creado, **datos))
     db.session.commit()
 
 

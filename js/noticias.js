@@ -69,7 +69,7 @@
       enlace.target = "_blank";
       enlace.rel = "noopener noreferrer";
       // Para lectores de pantalla: a dónde lleva el enlace
-      enlace.setAttribute("aria-label", `Leer "${noticia.titulo}" en ${noticia.fuente} (se abre en otra pestaña)`);
+      enlace.setAttribute("aria-label", `Da click aquí para ir a la página de "${noticia.titulo}" en ${noticia.fuente} (se abre en otra pestaña)`);
       cuerpo.append(enlace);
     }
 

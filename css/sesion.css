@@ -7,7 +7,7 @@
 :root {
   --amarillo: #E8BA63;
   --mostaza: #D1AF63;        /* fondo de la tarjeta (prototipo) */
-  --cafe: #694E1C;
+  --cafe: #634919;  /* antes #694E1C: 4.3:1 sobre el amarillo, ahora 4.7:1 (AA) */
   --cafe-oscuro: #4A3612;    /* textos pequeños sobre mostaza: contraste 5.5:1 */
   --azul: #1C5568;
   --crema: #E4CEA4;
@@ -132,7 +132,7 @@ button { border: none; background: none; cursor: pointer; }
   font-weight: 800;
   font-size: clamp(1.7rem, 3.2vw, 2.1rem);
   line-height: 1.15;
-  color: var(--cafe);   /* texto grande: 3.7:1 sobre mostaza (AA para títulos) */
+  color: var(--cafe);   /* texto grande: 4:1 sobre mostaza (AA para títulos) */
 }
 
 html.a11y-contraste .acceso__titulo { color: #000; }

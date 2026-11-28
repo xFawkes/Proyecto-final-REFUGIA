@@ -7,7 +7,7 @@
 :root {
   /* Paleta (igual que en donaciones y mapa) */
   --amarillo: #E8BA63;
-  --cafe: #694E1C;
+  --cafe: #634919;  /* antes #694E1C: 4.3:1 sobre el amarillo, ahora 4.7:1 (AA) */
   --azul: #1C5568;
   --crema: #E4CEA4;
   --vinotinto: #692300;
@@ -229,6 +229,11 @@ button {
   }
 
   .encabezado__hamburguesa {
+    display: none;
+  }
+
+  /* Sin hamburguesa en escritorio: su casilla tampoco debe recibir el foco */
+  .encabezado__toggle {
     display: none;
   }
 

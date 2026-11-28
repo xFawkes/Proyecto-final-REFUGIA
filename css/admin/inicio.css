@@ -5,7 +5,7 @@
 
 :root {
   --amarillo: #E8BA63;
-  --cafe: #694E1C;
+  --cafe: #634919;  /* antes #694E1C: 4.3:1 sobre el amarillo, ahora 4.7:1 (AA) */
   --azul: #1C5568;
   --crema: #E4CEA4;
   --vinotinto: #692300;
@@ -203,6 +203,7 @@ button { border: none; cursor: pointer; }
   .menu__marca { padding-inline: 1.4rem; margin-bottom: 1.25rem; }
   .menu__logo { font-size: 1.5rem; }
   .menu__hamburguesa { display: none; }
+  .menu__toggle { display: none; }  /* su casilla tampoco recibe el foco */
 
   .menu__lista {
     display: flex;
@@ -310,4 +311,17 @@ button { border: none; cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
+}
+
+/* Texto solo para lectores de pantalla */
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

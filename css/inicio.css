@@ -6,12 +6,12 @@
 :root {
   /* Paleta */
   --amarillo: #E8BA63;
-  --cafe: #694E1C;
+  --cafe: #634919;  /* antes #694E1C: 4.3:1 sobre el amarillo, ahora 4.7:1 (AA) */
   --azul: #1C5568;
   --crema: #E4CEA4;
   --vinotinto: #692300;
   --celeste: #D2EEF8;
-  --crema-claro: color-mix(in srgb, var(--crema) 30%, #ffffff);
+  --crema-claro: #F7F0E4;  /* crema al 30 % con blanco (color fijo: lo lee cualquier verificador de contraste) */
   --blanco: #ffffff;
 
   /* Tipografía */
@@ -275,7 +275,7 @@ button {
   border-radius: var(--radio);
   overflow: hidden;
   aspect-ratio: 16 / 10;
-  background-color: color-mix(in srgb, var(--azul) 60%, #000);
+  background-color: #11333E;  /* azul al 60 % con negro (color fijo para los verificadores de contraste) */
 }
 
 .quienes__video video {
@@ -323,7 +323,7 @@ button {
   aspect-ratio: 16 / 10;
   object-fit: cover;
   border-radius: var(--radio);
-  background-color: color-mix(in srgb, var(--azul) 60%, #000);
+  background-color: #11333E;  /* azul al 60 % con negro (color fijo para los verificadores de contraste) */
 }
 
 /* ---------- Botones de accesibilidad ---------- */

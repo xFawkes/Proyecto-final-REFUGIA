@@ -23,7 +23,7 @@
     centro_salud: { color: "#2E7D32", icono: "bi-heart-pulse-fill" },
     hospital: { color: "#B3261E", icono: "bi-hospital-fill" },
     centro_acopio: { color: "#E8BA63", icono: "bi-box-seam-fill", oscuro: true },
-    otro: { color: "#694E1C", icono: "bi-info-circle-fill" },
+    otro: { color: "#634919", icono: "bi-info-circle-fill" },
   };
 
   // Imagen por tipo cuando el punto no trae una propia (cámbialas por las tuyas)
@@ -183,7 +183,7 @@
     $("#filtro-tipos").innerHTML = tipos
       .map((t) => {
         const e = ESTILO_TIPO[t.clave];
-        return `<label class="chip" style="--color:${e.color}${e.oscuro ? ";--texto:#694E1C" : ""}">
+        return `<label class="chip" style="--color:${e.color}${e.oscuro ? ";--texto:#634919" : ""}">
             <input type="checkbox" value="${esc(t.clave)}">
             <i class="bi ${e.icono}" aria-hidden="true"></i>
             <span>${esc(t.plural)} <span class="chip__total">(${t.total})</span></span>
@@ -198,7 +198,7 @@
     $("#leyenda").innerHTML = tipos
       .map((t) => {
         const e = ESTILO_TIPO[t.clave];
-        return `<li class="leyenda__item"><span class="leyenda__icono" style="--color:${e.color}${e.oscuro ? ";--icono:#694E1C" : ""}">
+        return `<li class="leyenda__item"><span class="leyenda__icono" style="--color:${e.color}${e.oscuro ? ";--icono:#634919" : ""}">
             <i class="bi ${e.icono}" aria-hidden="true"></i></span>${esc(t.plural)}</li>`;
       })
       .join("");
@@ -253,7 +253,7 @@
             p.abierto_ahora ? "Abierto" : "Cerrado",
           ].filter(Boolean);
           return `<li class="resultado" role="option" id="sugerencia-${i}" data-id="${p.id}" aria-selected="false">
-              <span class="resultado__icono" style="--color:${e.color}${e.oscuro ? ";--icono:#694E1C" : ""}">
+              <span class="resultado__icono" style="--color:${e.color}${e.oscuro ? ";--icono:#634919" : ""}">
                 <i class="bi ${e.icono}" aria-hidden="true"></i></span>
               <span class="resultado__texto">
                 <span class="resultado__nombre">${esc(p.nombre)}</span>
@@ -336,7 +336,7 @@
 
   function crearIcono(punto) {
     const e = ESTILO_TIPO[punto.tipo];
-    const icono = e.oscuro ? ";--icono:#694E1C" : "";
+    const icono = e.oscuro ? ";--icono:#634919" : "";
     return L.divIcon({
       className: "marcador-contenedor",
       html: `<div class="marcador" style="--color:${e.color}${icono}"><i class="bi ${e.icono}" aria-hidden="true"></i></div>`,

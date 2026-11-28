@@ -6,7 +6,7 @@
  
 :root {
   --amarillo: #E8BA63;
-  --cafe: #694E1C;
+  --cafe: #634919;  /* antes #694E1C: 4.3:1 sobre el amarillo, ahora 4.7:1 (AA) */
   --azul: #1C5568;
   --crema: #E4CEA4;
   --vinotinto: #692300;
@@ -185,6 +185,7 @@
   .menu__marca { padding-inline: 1.4rem; margin-bottom: 1.25rem; }
   .menu__logo { font-size: 1.5rem; }
   .menu__hamburguesa { display: none; }
+  .menu__toggle { display: none; }  /* su casilla tampoco recibe el foco */
 
   .menu__lista {
     display: flex;
@@ -714,4 +715,10 @@
 
 .mas[hidden] {
   display: none;
+}
+
+/* La tabla se puede enfocar para desplazarla con el teclado en pantallas pequeñas */
+.tabla__contenedor:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
 }

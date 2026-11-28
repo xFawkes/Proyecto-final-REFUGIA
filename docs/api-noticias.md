@@ -1,7 +1,8 @@
 # API de noticias
 
 Sección `api/noticias` (Flask + Flask-SQLAlchemy + Marshmallow), hecha a partir de `api/_plantilla`.
-Tabla en MySQL: **`noticias`** (se crea sola al iniciar `python main.py`, con 5 noticias de ejemplo).
+Tabla en MySQL: **`noticias`** (se crea sola al iniciar `python main.py`, con 5 noticias de ejemplo tomadas de fuentes
+oficiales .gov.co, cada una con el enlace a la publicación original: `api/noticias/datos_ejemplo.py`).
 
 ## Quién la usa
 

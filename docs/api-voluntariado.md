@@ -1,7 +1,9 @@
 # API de voluntariado
 
 Sección `api/voluntariado` (Flask + Flask-SQLAlchemy + Marshmallow), hecha a partir de `api/_plantilla`.
-Tabla en MySQL: **`voluntariados`** (se crea sola al iniciar `python main.py`, con 6 voluntariados de ejemplo).
+Tabla en MySQL: **`voluntariados`** (se crea sola al iniciar `python main.py`, con 6 voluntariados de ejemplo de
+organizaciones reales, con el enlace a su página de voluntariado: `api/voluntariado/datos_ejemplo.py`. Uno está
+cerrado porque la organización no tiene convocatoria abierta, así que el público ve 5).
 
 ## Quién la usa
 

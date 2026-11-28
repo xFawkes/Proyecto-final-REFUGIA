@@ -37,9 +37,10 @@
     </a>
 
     <!-- Menú hamburguesa para móvil (solo CSS, sin JS) -->
-    <input type="checkbox" id="menu-toggle" class="encabezado__toggle">
-    <label for="menu-toggle" class="encabezado__hamburguesa" aria-label="Abrir menú">
+    <input type="checkbox" id="menu-toggle" class="encabezado__toggle" aria-label="Abrir menú de navegación">
+    <label for="menu-toggle" class="encabezado__hamburguesa">
       <i class="bi bi-list" aria-hidden="true"></i>
+      <span class="sr-only">Abrir menú de navegación</span>
     </label>
 
     <nav class="navegacion" aria-label="Navegación principal">
@@ -54,17 +55,18 @@
     </nav>
 
     <!-- Menú de usuario: se abre al presionar el ícono de perfil (solo CSS, sin JS) -->
-    <input type="checkbox" id="menu-usuario" class="usuario-menu__toggle">
-    <label for="menu-usuario" class="perfil" id="btn-perfil" aria-label="Abrir menú de usuario">
+    <input type="checkbox" id="menu-usuario" class="usuario-menu__toggle" aria-label="Menú de usuario">
+    <label for="menu-usuario" class="perfil" id="btn-perfil">
       <i class="bi bi-person-fill" aria-hidden="true"></i>
+      <span class="sr-only">Menú de usuario</span>
     </label>
 
-    <label for="menu-usuario" class="usuario-menu__fondo" aria-hidden="true"></label>
+    <div class="usuario-menu__fondo" aria-hidden="true" data-cerrar-menu-usuario></div>
 
-    <div class="usuario-menu" aria-label="Menú de usuario">
-      <label for="menu-usuario" class="usuario-menu__cerrar" aria-label="Cerrar menú de usuario">
+    <nav class="usuario-menu" aria-label="Menú de usuario">
+      <button type="button" class="usuario-menu__cerrar" aria-label="Cerrar menú de usuario" data-cerrar-menu-usuario>
         <i class="bi bi-x-lg" aria-hidden="true"></i>
-      </label>
+      </button>
 
       <div class="usuario-menu__cabecera">
         <div class="usuario-menu__avatar">
@@ -119,7 +121,7 @@
           </a>
         </li>
       </ul>
-    </div>
+    </nav>
   </header>
 
   <!-- ===================== CONTENIDO ===================== -->
@@ -246,10 +248,10 @@
             <span class="etiqueta etiqueta--verificacion" id="detalle-verificacion"></span>
           </div>
 
-          <h2 class="detalle__titulo" id="detalle-titulo" tabindex="-1"></h2>
+          <h2 class="detalle__titulo" id="detalle-titulo" tabindex="-1">Lugar seleccionado</h2>
 
           <div class="detalle__calificacion">
-            <div class="estrellas" id="detalle-estrellas" role="img" aria-label=""></div>
+            <div class="estrellas" id="detalle-estrellas" role="img" aria-label="Calificación"></div>
             <p class="detalle__confianza"><span id="detalle-puntaje"></span> en índice de confianza</p>
           </div>
 

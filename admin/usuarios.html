@@ -27,9 +27,10 @@
         <span class="menu__subtitulo">Administración</span>
       </div>
 
-      <input type="checkbox" id="menu-toggle" class="menu__toggle">
-      <label for="menu-toggle" class="menu__hamburguesa" aria-label="Abrir menú">
+      <input type="checkbox" id="menu-toggle" class="menu__toggle" aria-label="Abrir menú de administración">
+      <label for="menu-toggle" class="menu__hamburguesa">
         <i class="bi bi-list" aria-hidden="true"></i>
+        <span class="visualmente-oculto">Abrir menú de administración</span>
       </label>
 
       <nav class="menu__lista" aria-label="Navegación de administración">
@@ -99,7 +100,7 @@
           </form>
 
           <p class="listado__estado" id="usuarios-estado" role="status">Cargando cuentas…</p>
-          <div class="tabla__contenedor">
+          <div class="tabla__contenedor" tabindex="0" role="region" aria-label="Tabla de cuentas (desplázala con las flechas)">
             <table class="tabla">
               <caption class="visualmente-oculto">Cuentas de usuario con su rol, estado y acciones</caption>
               <thead>

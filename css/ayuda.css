@@ -5,7 +5,7 @@
 /* ---------- Variables ---------- */
 :root {
   --amarillo: #E8BA63;
-  --cafe: #694E1C;
+  --cafe: #634919;  /* antes #694E1C: 4.3:1 sobre el amarillo, ahora 4.7:1 (AA) */
   --azul: #1C5568;
   --crema: #E4CEA4;
   --vinotinto: #692300;
@@ -204,6 +204,7 @@ main {
 @media (min-width: 1024px) {
   .encabezado { flex-wrap: nowrap; }
   .encabezado__hamburguesa { display: none; }
+  .encabezado__toggle { display: none; }  /* su casilla tampoco recibe el foco */
 
   .navegacion {
     order: 1;
@@ -407,7 +408,7 @@ main {
 }
 
 .pregunta summary:hover {
-    background-color: color-mix(in srgb, var(--vinotinto) 85%, #000);
+    background-color: #591E00;  /* vinotinto al 85 % con negro (color fijo para los verificadores de contraste) */
 }
 
 /* Si la persona prefiere menos movimiento, se quitan las animaciones */

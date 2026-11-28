@@ -5,7 +5,7 @@
 /* ---------- Variables ---------- */
 :root {
   --amarillo: #E8BA63;
-  --cafe: #694E1C;
+  --cafe: #634919;  /* antes #694E1C: 4.3:1 sobre el amarillo, ahora 4.7:1 (AA) */
   --azul: #1C5568;
   --crema: #E4CEA4;
   --vinotinto: #692300;
@@ -189,6 +189,7 @@ button { border: none; background: none; cursor: pointer; }
 @media (min-width: 1024px) {
   .encabezado { flex-wrap: nowrap; }
   .encabezado__hamburguesa { display: none; }
+  .encabezado__toggle { display: none; }  /* su casilla tampoco recibe el foco */
 
   .navegacion {
     order: 1;
@@ -258,7 +259,7 @@ button { border: none; background: none; cursor: pointer; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  background-color: color-mix(in srgb, var(--azul) 60%, #000);
+  background-color: #11333E;  /* azul al 60 % con negro (color fijo para los verificadores de contraste) */
 }
 
 .portada__caja {
