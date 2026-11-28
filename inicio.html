@@ -31,7 +31,7 @@
       <img src="img/logo-refugia.png" alt="Logo de REFUGIA">
     </a>
 
-    <p class="encabezado__marca">REFUGIA</p>
+    <h1 class="encabezado__marca">REFUGIA<span class="sr-only">: plataforma de ayuda humanitaria</span></h1>
 
     <!-- Menú de usuario: se abre al presionar el ícono de perfil (solo CSS, sin JS) -->
     <input type="checkbox" id="menu-usuario" class="usuario-menu__toggle" aria-label="Menú de usuario">
@@ -82,13 +82,13 @@
           </a>
         </li>
         <li class="usuario-menu__elemento" data-sesion-ver="sesion" hidden>
-          <a href="error.html" class="usuario-menu__enlace">
+          <a href="error.html?pagina=configuracion" class="usuario-menu__enlace">
             <i class="bi bi-gear-fill usuario-menu__icono" aria-hidden="true"></i>
             <span class="usuario-menu__texto">Configuración</span>
           </a>
         </li>
         <li class="usuario-menu__elemento" data-sesion-ver="sesion" hidden>
-          <a href="error.html" class="usuario-menu__enlace">
+          <a href="error.html?pagina=notificaciones" class="usuario-menu__enlace">
             <i class="bi bi-bell-fill usuario-menu__icono" aria-hidden="true"></i>
             <span class="usuario-menu__texto">Notificaciones</span>
           </a>
@@ -107,7 +107,6 @@
 
     <!-- ===================== HERO + MENÚ CIRCULAR ===================== -->
     <section class="hero" aria-label="Menú principal">
-      <h1 class="sr-only">REFUGIA: plataforma de ayuda humanitaria</h1>
 
       <nav class="menu-circular" aria-label="Secciones de REFUGIA">
         <div class="menu-circular__centro">
@@ -243,17 +242,17 @@
       <div class="pie__contacto">
         <p class="pie__contacto-titulo">Contáctanos</p>
         <ul class="pie__redes">
-          <li><a href="error.html" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
-          <li><a href="error.html" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a></li>
-          <li><a href="error.html" aria-label="WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a></li>
-          <li><a href="error.html" aria-label="Telegram"><i class="bi bi-telegram" aria-hidden="true"></i></a></li>
+          <li><a href="error.html?pagina=instagram" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+          <li><a href="error.html?pagina=facebook" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a></li>
+          <li><a href="error.html?pagina=whatsapp" aria-label="WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a></li>
+          <li><a href="error.html?pagina=telegram" aria-label="Telegram"><i class="bi bi-telegram" aria-hidden="true"></i></a></li>
         </ul>
       </div>
     </div>
 
     <div class="contenedor pie__legal">
-      <a href="error.html">Términos de uso</a>
-      <a href="error.html">Política de privacidad</a>
+      <a href="error.html?pagina=terminos">Términos de uso</a>
+      <a href="error.html?pagina=privacidad">Política de privacidad</a>
     </div>
   </footer>
 

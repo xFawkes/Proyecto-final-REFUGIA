@@ -223,7 +223,15 @@ button { border: none; cursor: pointer; }
   gap: clamp(1rem, 3vw, 1.75rem);
 }
 
+/* Publicación a la que se llegó desde el panel (foro.html#publicacion-ID) */
+.publicacion:target,
+.publicacion:focus-visible {
+  outline: 3px solid var(--azul, #1E5466);
+  outline-offset: 3px;
+}
+
 .publicacion {
+  scroll-margin-top: 6rem;
   display: flex;
   flex-direction: column;
   align-items: flex-start;

@@ -64,12 +64,12 @@
       .forEach((parrafo) => cuerpo.append(crear("p", "", parrafo)));
 
     if (noticia.enlace) {
-      const enlace = crear("a", "noticia__enlace", "Da click aquí para ir a la página");
+      // Texto que dice a dónde lleva (WAVE marca textos como "da click aquí" porque no tienen sentido solos)
+      const enlace = crear("a", "noticia__enlace", `Leer la noticia completa en ${noticia.fuente}`);
       enlace.href = noticia.enlace;
       enlace.target = "_blank";
       enlace.rel = "noopener noreferrer";
-      // Para lectores de pantalla: a dónde lleva el enlace
-      enlace.setAttribute("aria-label", `Da click aquí para ir a la página de "${noticia.titulo}" en ${noticia.fuente} (se abre en otra pestaña)`);
+      enlace.append(crear("span", "sr-only", " (se abre en otra pestaña)"));
       cuerpo.append(enlace);
     }
 

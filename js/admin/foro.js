@@ -64,6 +64,8 @@
 
   function tarjeta(p) {
     const articulo = crear("article", "publicacion");
+    articulo.id = `publicacion-${p.id_publicacion}`;  // destino de los enlaces del panel (admin/inicio.html)
+    articulo.tabIndex = -1;
     articulo.setAttribute("aria-labelledby", `mod-${p.id_publicacion}`);
     const titulo = crear("h2", "publicacion__titulo", p.titulo);
     titulo.id = `mod-${p.id_publicacion}`;
@@ -177,6 +179,15 @@
     }
   }
 
+  // Si se llegó desde el panel (foro.html#publicacion-ID), se baja hasta esa publicación
+  function irAPublicacionDelEnlace() {
+    if (!location.hash.startsWith("#publicacion-")) return;
+    const destino = document.getElementById(location.hash.slice(1));
+    if (!destino) return;
+    destino.scrollIntoView({ block: "start" });
+    destino.focus({ preventScroll: true });
+  }
+
   // ---------------- Listado ----------------
   async function cargar({ agregar = false } = {}) {
     const offset = agregar ? mostradas : 0;
@@ -195,6 +206,7 @@
       }
       r.resultados.forEach((p) => contenedor.append(tarjeta(p)));
       mostradas += r.resultados.length;
+      if (!agregar) irAPublicacionDelEnlace();
       const filtro = $("#filtro-revision").value;
       estado.textContent = r.total
         ? `${r.total} ${r.total === 1 ? "publicación" : "publicaciones"}${filtro === "pendiente" ? " por revisar" : ""}.`

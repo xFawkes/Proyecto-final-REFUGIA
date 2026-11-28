@@ -97,13 +97,13 @@
           </a>
         </li>
         <li class="usuario-menu__elemento" data-sesion-ver="sesion" hidden>
-          <a href="error.html" class="usuario-menu__enlace">
+          <a href="error.html?pagina=configuracion" class="usuario-menu__enlace">
             <i class="bi bi-gear-fill usuario-menu__icono" aria-hidden="true"></i>
             <span class="usuario-menu__texto">Configuración</span>
           </a>
         </li>
         <li class="usuario-menu__elemento" data-sesion-ver="sesion" hidden>
-          <a href="error.html" class="usuario-menu__enlace">
+          <a href="error.html?pagina=notificaciones" class="usuario-menu__enlace">
             <i class="bi bi-bell-fill usuario-menu__icono" aria-hidden="true"></i>
             <span class="usuario-menu__texto">Notificaciones</span>
           </a>
@@ -127,9 +127,8 @@
 
       <!-- Las organizaciones las pinta js/donaciones.js con GET /api/organizaciones
            (se administran en admin/donaciones.html) -->
-      <p class="organizaciones__estado" id="organizaciones-estado" role="status">Cargando organizaciones…</p>
+      <p class="organizaciones__estado" id="organizaciones-estado" role="status">Cargando organizaciones… Si no aparecen las organizaciones, revisa que JavaScript esté activado.</p>
       <div class="organizaciones__lista" id="organizaciones-lista" data-a11y-leer></div>
-      <noscript><p class="organizaciones__estado">Activa JavaScript para ver las organizaciones.</p></noscript>
     </section>
 
     <!-- ---------- Columna derecha: formulario de donación ---------- -->
